@@ -1,0 +1,33 @@
+<div class="container mt-4">
+    <div class="row">
+        <% @rooms.each do |room| %>
+            <% if room.active? %>
+                <div class="col-md-3">
+                    <div class="card">
+                        <%= link_to room_path(room), data: { turbo: false} do %>
+                            <%= image_tag room_cover(room), class: "card-img-top", style: "width: 100%;" %>
+                        <% end %>
+                        <div class="card-body">
+                            <%= link_to room_path(room), data: { turbo: false} do %>
+                                <h5 class="card-title mt-2">
+                                    <span class="btn btn-light"><%= room.listing_name %></span>
+                                </h5>
+                            <% end %>
+                            <div class="card-text" style="margin-left: 0.5rem;">
+                                <p style="font-size: 0.8rem; margin-bottom: -0.3rem;">Address</p>
+                                <p style="margin-bottom: 2rem;"><%= room.address %></p>
+                                <%= link_to user_path(room.user), style: "text-decoration:none;" do %>
+                                    <figure class="figure">
+                                        <%= image_tag avatar_url(room.user), style: "width: 40px;", class: "figure-img img-fluid rounded-pill" %>
+                                    </figure>
+                                    <span class="badge bg-light text-dark" style="font-size: 0.9rem;"><%= room.user.full_name %></span>
+                                <% end %>                    
+                            </div>
+                            <h5 class="badge rounded-pill bg-danger text-light" style="font-size: 1rem;">1泊<%= number_to_currency(room.price) %></h5>
+                        </div>
+                    </div>
+                </div>
+            <% end %>
+        <% end %>
+    </div>
+</div>

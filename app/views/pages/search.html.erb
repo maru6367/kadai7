@@ -1,0 +1,60 @@
+<div class="row container mt-3 px-5"  id="room_listing">
+
+   <%= form_tag search_path, method: :get, data: { turbo: false} do %>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <span class="badge bg-success" style="margin-left: 1rem;">検索ワード</span>
+        <%= text_field_tag :search, params[:search], placeholder: "エリア名を入力", class: "form-control rounded-pill" %>
+      </div>
+    </div>
+    <div>
+      <%= submit_tag "検索 search", class: "btn btn-danger rounded-pill w-100 mt-4 mb-4" %>
+    </div>
+  <% end %>
+
+  <h4><%= @arrRooms.size %> 件見つかりました</h4>
+
+  <% @arrRooms.each do |room| %>
+    <div class="col-md-6 mb-2 mt-2">
+      <div class="card">
+        <%= link_to room_path(room), data: { turbo: false } do %>
+          <%= image_tag room_cover(room), style: "width: 100%;", class: "card-image-top" %>
+        <% end %>
+        <div class="card-body">
+          <!-- ★ 平均評価を削除 or 仮固定値で表示 -->
+          <span><i class="fa fa-star fa-1x" style="color: gold;"></i>0</span>
+
+          <%= link_to room_path(room), data: { turbo: false } do %>
+            <h5 class="card-title mt-2">
+              <span class="btn btn-light"><%= room.listing_name %></span>
+            </h5>
+          <% end %>
+
+          <div class="card-text" style="margin-left: 0.5rem;">
+            <p style="font-size: 0.8rem; margin-bottom: -0.3rem;">Address</p>
+            <p style="margin-bottom: 2rem;"><%= room.address %></p>
+
+            <% if room.user.present? %>
+              <%= link_to user_path(room.user), style: "text-decoration:none;" do %>
+                <figure class="figure">
+                  <%= image_tag avatar_url(room.user), style: "width: 40px;", class: "figure-img img-fluid rounded-pill" %>
+                </figure>
+                <span class="badge bg-light text-dark" style="font-size: 0.9rem;"><%= room.user.full_name %></span>
+              <% end %>
+            <% end %>
+          </div>
+
+          <div class="mb-2">
+            <span class="badge bg-success text-light"><%= room.home_type %></span>
+            <span class="badge bg-info text-light"><%= room.accommodate %>名</span>
+            <span class="badge bg-primary text-light">ベッド<%= room.bed_room %>台</span>
+          </div>
+
+          <h5 class="badge rounded-pill bg-danger text-light" style="font-size: 1rem;">
+            1泊<%= number_to_currency(room.price) %>
+          </h5>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

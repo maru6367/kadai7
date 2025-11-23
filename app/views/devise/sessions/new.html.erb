@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="row gx-5">
+    <div class="col">
+      <div class="card w-100 mb-3">
+        <div class="card-body">
+          <h5 class="card-title text-danger h3">
+            <strong><span class="ttl">ログイン</span></strong>
+          </h5>
+          <p class="card-text">作成したアカウントでログインしてください。</p>
+
+          <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+            <div class="mb-5 mt-5">
+              <label class="ttl" for="user_email">Eメールアドレス</label>
+              <%= f.email_field :email, id: "user_email", autofocus: true, placeholder: "Eメールアドレス", class: "form-control" %>
+              <div id="emailHelp" class="form-text">あなたのメールは他の誰とも共有しません。</div>
+            </div>
+
+            <div class="mb-5">
+              <label class="ttl" for="user_password">パスワード</label>
+              <%= f.password_field :password, id: "user_password", autocomplete: "current-password", placeholder: "パスワード", class: "form-control" %>
+              <div class="form-text">登録した6文字以上のパスワード入力が必要です。</div>
+            </div>
+
+            <% if devise_mapping.rememberable? %>
+              <div class="form-check mb-5">
+                <%= f.check_box :remember_me, class: "form-check-input", id: "remember_me" %>
+                <label class="form-check-label" for="remember_me">ログインを保持</label>
+              </div>
+            <% end %>
+
+            <%= f.submit "ログイン", class: "btn btn-danger w-100" %>
+          <% end %>
+
+          <div class="mt-4">
+            <%= render "devise/shared/links" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card w-100 mb-5">
+        <div class="card-body">
+          <h5 class="card-title text-dark h6">下記サービスアカウントでのログインはこちら</h5>
+          <!-- 将来: SNSログインボタンなど -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
