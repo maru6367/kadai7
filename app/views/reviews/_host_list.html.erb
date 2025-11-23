@@ -1,0 +1,42 @@
+<% @host_reviews.each do |r| %>
+    <div style="border: solid 1px #c0c0c0; margin-bottom: 0.3rem; border-radius: 5px;">
+        <ul class="list-group list-group-horizontal">
+            <li class="list-group-item" style="border: none;">
+                <div class="font1"><%= r.host.full_name %></div>
+                <figure class="figure">
+                <%= link_to user_path(r.host), style: "text-decoration:none;" do %>
+                    <%= image_tag avatar_url(r.host), style: "width: 40px;", class: "figure-img img-fluid rounded-pill" %>
+                <% end %>
+                    <div><i class="fa fa-star" style="color: gold;"></i></span><span><%= r.stars %></div>
+                </figure>
+            </li>
+            <li class="list-group-item bn" style="width: 100%; border: none;">
+                <span><%= r.review %></span>
+                <span class="text-secondary" style="font-size: 0.7rem;"><%= time_ago_in_words(r.created_at) %></span>
+            </li>
+            <% if (user_signed_in?) %>
+                <% if current_user && current_user == r.host %>
+                <li class="list-group-item bn">
+                    <div>
+                        <%= button_to r, method: :delete, form: { onSubmit: "return check()" }, class: "btn btn-light" do %>
+                            <i class="fas fa-trash-alt" style="color: red;"></i>
+                        <% end %>
+                    </div>
+                </li>
+                <% end %>
+            <% end %>
+                    
+        </ul>
+    </div>
+<% end %>
+<script>
+    function check(){
+        if(window.confirm('本当に削除してよろしいですか？')){ 
+        return true;
+        }
+        else{
+        window.alert('キャンセルされました'); 
+        return false; 
+        }
+    }    
+</script>

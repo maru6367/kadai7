@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">HotelSearch</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- もしログインしていなかったら-->
+        <% if (!user_signed_in?) %>
+        <li class="nav-item" style="margin-bottom: 0.1rem;">
+          <span style="margin-left: 1rem;">
+          <%= link_to  "新規登録", new_user_registration_path, class: "btn btn-danger" %>
+          </span>
+        </li>
+        <li class="nav-item">
+          <span style="margin-left: 1rem;">
+            <%= link_to  "ログイン", new_user_session_path, class: "btn btn-success text-light" %>
+          </span>
+        </li>
+      </ul>
+      <!-- ログインしていたら -->
+      <% else %>
+      <ul class="navbar-nav" style="margin-left: 2rem;">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+           <figure style="position:relative; top: 0.2rem;" class="avatar <%= current_user.status ? "online" : "offline" %>"></figure>  
+          <%= image_tag avatar_url(current_user), class: "bd-placeholder-img figure-img img-fluid rounded-pill", style: "width: 40px; height: 30px;" %>          
+            <%= current_user.full_name %>
+
+          </a>
+          <ul class="dropdown-menu">
+            <li><%= link_to  "ダッシュボード", dashboard_path, class: "dropdown-item btn btn-lightt" %></li>
+            <li><%= link_to  "ユーザ登録情報編集", edit_user_registration_path, class: "dropdown-item btn btn-light" %></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><%= link_to  "部屋を新規登録", new_room_path, class: "dropdown-item btn btn-light" %></li>
+            <%= link_to "受注予約管理", your_reservations_path, class: "dropdown-item btn btn-light" %>
+            <%= link_to "予約確認", your_trips_path, class: "dropdown-item btn btn-light" %>
+            <li><%= button_to  "ログアウト", destroy_user_session_path, method: :delete, class: "dropdown-item btn btn-light" %></li>
+          </ul>
+        </li>
+      </ul>
+      <% end %>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,12 @@
+<h1>Home#index</h1>
+
+<% if user_signed_in? %>
+  <p>ログイン中: <%= current_user.email %></p>
+  <%= link_to "ログアウト", destroy_user_session_path, date:{ turbo_method: :delete }, class: "btn btn-outline-secoundary" %>
+  <% else %>
+  <%= link_to "ログイン", new_user_session_path, class: "btn btn-primary" %>
+  <%= link_to "新規登録", new_user_registration_path, class: "btn btn-success" %>
+<% end %>
+
+<p>Find me in app/views/home/index.html.erb</p>
+ 

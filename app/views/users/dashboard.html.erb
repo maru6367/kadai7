@@ -1,0 +1,119 @@
+<div class="container mt-4 mb-4">
+    <div class="row">
+        <!-- 左側 -->
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <!-- アバター -->
+                    <%= image_tag avatar_url(current_user), class: "img-fluid img-thumbnail rounded-pill" %>
+                    <h4 style="margin-left: 5.5rem;"><%= current_user.full_name %></h4>
+                    <!-- 画像アップロードボタン -->
+                    <button class="btn btn-info text-light w-100" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>アバター画像アップロード
+                    </button>
+                    <div class="collapse" id="collapse1">
+                    <div class="card card-body">
+                        <%= form_for :user, url: users_edit_url(current_user), action: :update, method: :post do |f| %>
+                            <%= f.file_field :avatar, class: "input-group-text", onchange: "this.form.submit();" %>
+                        <% end %>   
+                    </div>
+                </div>
+                <hr/>
+                <div>
+                    <%= link_to "部屋新規登録", new_room_path, class: "btn btn-danger" %>
+                </div>
+            
+                <hr/>
+                <!-- ステータス -->
+                <div type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                    <% if current_user.status %>
+                        <span class="btn btn-success"><i class="toggle far fa-edit"></i>オンライン</span>
+                    <% else %>
+                        <span class="btn btn-secondary"><i class="toggle far fa-edit"></i>オフライン</span>
+                    <% end %>                
+                
+                </div>
+                <div class="collapse" id="collapse2">
+                    <div class="card card-body">
+                        <%= form_for :user, url: users_edit_url(current_user), action: :update, method: :post do |f| %>
+                            <%= f.select(:status, options_for_select([["オンライン", true], ["オフライン", false]]), {}, {class: "custom-select"}) %>                        
+                            <%= f.submit "保存", class: "btn btn-dark" %>
+                        <% end %>
+                    </div>
+                </div>
+                <hr/>
+                <!-- 自己紹介 -->
+                <div class="h5"><%= current_user.about %></div>
+                <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                    自己紹介編集
+                </button>
+                <div class="collapse" id="collapse3">
+                    <div class="card card-body">
+                        <%= form_for :user, url: users_edit_url(current_user), action: :update, method: :post do |f| %>
+                            <div><%= f.text_area :about, autofocus: true, autocomplete: 'form'%></div>
+                            <%= f.submit "保存", class: "btn btn-dark" %>
+                        <% end %>                        
+                    </div>
+                </div>
+                <hr/>
+                
+                <!-- アカウント登録日 -->
+                登録：<%= I18n.l(current_user.created_at, format: :full_date) %>                                
+                
+            </div>
+        </div>
+        </div>
+        <!-- 右側 -->
+        <div class="col-md-8">
+            <!-- お知らせ -->
+            <div class="card mb-2">
+                <div class="card-body">
+                    <h5 class="card-title">お知らせ</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary">
+                    </h6>
+                    <p class="card-text">
+                    </p>    
+                </div>
+            </div>
+            <!-- 登録している部屋 -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">登録している部屋</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary">
+                    </h6>
+                    <div class="row">
+                        <% current_user.rooms.each do |room| %>
+                            <% if room.active? %>
+                                <div class="col-md-4">
+                                    <div class="card mb-2">
+                                        <%= link_to room_path(room), data: { turbo: false} do %>
+                                            <%= image_tag room_cover(room), class: "card-image-top", style: "width: 100%;" %>
+                                        <% end %>
+                                        <div class="card-body">
+                                            <%= link_to room_path(room), data: { turbo: false} do %>
+                                                <h5 class="card-title">
+                                                    <span class="btn btn-light"><%= room.listing_name %></span>
+                                                </h5>
+                                            <% end %>
+                                            <div class="card-text" style="margin-left: 0.5rem;">
+                                                <p style="font-size: 0.8rem; margin-bottom: -0.3rem;">Address</p>
+                                                <p><%= room.address %></p>
+                                                <h5 class="badge rounded-pill bg-danger text-light mb-4" style="font-size: 1rem;">1泊<%= number_to_currency(room.price) %></h5>               
+                                                <%= link_to listing_room_path(room), class: "btn btn-outline-primary w-100 mb-4" do %>
+                                                    登録内容編集
+                                                <% end %>
+                                              
+                                            </div>
+                             
+                                        </div>
+                                    </div>
+                                </div>
+                            <% end %>
+                        <% end %>
+                    </div>
+                </div>
+            </div>
+        </div>
+     
+    </div>
+</div>
